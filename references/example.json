@@ -12,14 +12,14 @@
   "shots": [
     {
       "title": "Earlier train?",
-      "frame": "A cream ticket lies diagonally across a station clock. Show one orange train in the distance.",
-      "motion": "A train ticket slides toward a clock. The minute hand swings back with a tick.",
-      "say": "Your meeting ended early. Could you get home sooner without standing in line at the station?"
+      "frame": "A cream ticket for five sits beside a station clock. Show one orange train in the distance.",
+      "motion": "The ticket slides toward the clock on the first beat. A departing train sweeps past and leaves a line of orange light.",
+      "say": "Your meeting ends early. Your ticket is for five. Can you catch the four instead?"
     },
     {
       "title": "Loopway answers.",
-      "frame": "The rail line curls into a waveform below a lifted handset. Keep the product name on the left.",
-      "motion": "The rail line springs into a phone waveform. Two short rings.",
+      "frame": "An orange rail line runs below a cream handset. Keep the product name on the left.",
+      "motion": "On the first ring, the rail line springs into a phone waveform. The receiver lifts as the product name lands.",
       "say": "Call Loopway. Its voice agent can check your booking and help you find an earlier train."
     },
     {
@@ -30,27 +30,27 @@
     },
     {
       "title": "Two seats left.",
-      "frame": "Two empty seats in a miniature carriage. A small round dial sits to their left.",
-      "motion": "Two seats rise on the earlier train. The dial stops with a soft click.",
-      "say": "The connected reservation system shows two seats on the next train, at the same price."
+      "frame": "Two folded seats in a miniature carriage. A small round dial sits to their left.",
+      "motion": "The dial turns to four. The seats unfold with two distinct clicks. Leave the aisle clear.",
+      "say": "Loopway checks the rail operator’s reservation system. There are two seats left on the four o’clock train."
     },
     {
       "title": "Leave at four?",
       "frame": "An ivory clock shows four. The original ticket waits beside an empty confirmation ring.",
-      "motion": "A dial turns to four. Hold the original ticket steady until the reply.",
-      "say": "Loopway reads back the departure time and price, then asks whether you want to switch."
+      "motion": "A second ticket slides forward. The two fare markers line up. Hold on the question with no checkmark.",
+      "say": "The fare is the same. Would you like to switch your booking from five to four?"
     },
     {
       "title": "Yes, please.",
       "frame": "An orange audio pulse rests at the start of a line between the ticket and a small booking desk.",
-      "motion": "A sound pulse travels from the ticket to the booking desk. A bell rings.",
-      "say": "Once you say yes, Loopway sends the request and waits for the railway to confirm it."
+      "motion": "On yes the pulse moves to the booking desk. An empty ring turns once while the request is pending.",
+      "say": "Once you say yes, Loopway sends the request to the railway and waits for confirmation."
     },
     {
       "title": "Seat confirmed.",
-      "frame": "A stamped ticket protrudes from a cream envelope. A train waits on the lower edge.",
-      "motion": "A fresh ticket lands with a stamp. The carriage rolls out.",
-      "say": "The new ticket arrives in your inbox. Same seat class, same price, and an earlier ride home."
+      "frame": "An unstamped ticket protrudes from a cream envelope. A train waits on the lower edge.",
+      "motion": "A confirmation chime lands with the stamp. The new ticket slides free and the train rolls out.",
+      "say": "The railway confirms your seat. Your new ticket arrives in your inbox, and you’re heading home an hour earlier."
     },
     {
       "title": "",

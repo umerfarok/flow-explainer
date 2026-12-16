@@ -24,7 +24,13 @@ Group channels by a customer task. Distinguish messaging, live voice, permission
 
 Check current model, duration, aspect ratio, outputs, available credits and price in Flow. Track stills and retries too. Prefer one output per shot. Never assume a particular model is free. Stop before exceeding the approved spend. If spending scope is unclear, prepare the plan and resolve it before generation.
 
-For a reusable plan, adapt [the fictional example](references/example.json) outside the skill. Run `python scripts/plan.py brief.json --rate 24 --budget 200` from this folder, replacing both numbers with the current quote and approved allowance. The program prints prompts and a video-only estimate. It makes no submissions.
+Adapt [the fictional brief](references/example.json) outside the skill. For an exact duration, pass `--seconds`. Use `--reserve` to set credits aside for stills or replacements. If share copy exists, include `--share-copy` to compare the closing lines and catch stray email addresses. Use the actual quote, limit and runtime in place of the example numbers.
+
+```sh
+python scripts/plan.py brief.json --rate 24 --budget 216 --reserve 24 --seconds 64 --share-copy share.txt
+```
+
+Review the [eight-second motion example](references/direction.md#time-one-eight-second-shot) before spending credits. Check that each still contains the object that moves, and each spoken benefit has a corresponding visual result. For revisions, keep the cost of previously approved shots out of the new spend estimate by planning only the shots being generated.
 
 ## 3. Create in Google Flow
 
@@ -38,8 +44,9 @@ Use the available authorized Flow interface. If unavailable, save a ready-to-run
 
 ## 4. Verify the download
 
-Run `python scripts/review.py film.mp4 --seconds 64 --shot 8 --out review` with real values. For unequal shots use the actual cut points for manual checks. A technical pass cannot certify the story or text.
+Run `python scripts/review.py film.mp4 --seconds 64 --shot 8 --closing 8 --out review` with real values. Use the actual closing card length. For unequal shots use the actual cut points for manual checks. Inspect reported gaps, loudness and peaks. A technical pass cannot certify the story or text.
 
 - Review muted at small size. Check the problem, brand, numbers, icons, order of approvals, outcome and last card. Inspect intermediate frames at full size if an icon moves. Compare the printed and spoken URLs, company name, demo address and share copy character by character against the brief.
 - Listen through each cut. Catch clipped words, unexpected voice changes, volume jumps and music drowning out speech. Review the downloaded file again after fixes.
+- To confirm an account edit, reopen the saved scene and compare its title, length and closing shot with the download. Check the intended account and project before editing. A generated clip in the library is only an ingredient until it appears in the saved timeline.
 - Deliver the verified master, editable scene link when available, duration, format and concise notes on any remaining limitations or illustrative assumptions. Save script and share copy beside the project. Keep private project assets out of public repositories. Posting a film is a separate action.

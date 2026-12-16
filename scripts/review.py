@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -13,10 +14,15 @@ def main():
     p.add_argument("film", type=Path)
     p.add_argument("--seconds", type=float, required=True, help="Expected runtime")
     p.add_argument("--shot", type=float, default=8, help="Sampling interval per row in seconds")
+    p.add_argument("--closing", type=float, help="Actual end card length if different from --shot")
     p.add_argument("--out", type=Path, required=True, help="New directory for review images")
     a = p.parse_args()
     if any(not math.isfinite(x) or x <= 0 for x in (a.seconds, a.shot)):
         p.error("Use positive finite durations")
+    if a.closing is not None and (not math.isfinite(a.closing) or a.closing <= 0):
+        p.error("Use a positive finite closing duration")
+    if not a.film.is_file():
+        p.error("Input film does not exist")
     if not all(shutil.which(x) for x in ("ffmpeg", "ffprobe")):
         p.error("Install ffmpeg and ffprobe to run this local check")
     film = str(a.film.resolve(strict=True))
@@ -24,6 +30,11 @@ def main():
                                      "-show_streams", "-of", "json", film])
     info = json.loads(probe)
     duration = float(info["format"]["duration"])
+    if not math.isfinite(duration) or duration <= 0:
+        p.error("No usable film duration")
+    if a.closing is not None and a.closing > duration + 0.001:
+        p.error("Closing duration exceeds the film")
+    closing = min(duration, a.closing or a.shot)
     streams = info["streams"]
     video = next((x for x in streams if x["codec_type"] == "video"
                   and not x.get("disposition", {}).get("attached_pic")), None)
@@ -35,12 +46,28 @@ def main():
             p.error(f"Duration {track['duration']}s differs from expected {a.seconds}s")
     if a.out.exists():
         p.error("Use a new review directory to preserve earlier checks")
-    a.out.mkdir(parents=True)
     print(f"{duration:.2f}s | {video['width']}x{video['height']} | "
           f"{video['codec_name']} / {audio['codec_name']}")
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-n"]
-    subprocess.run(cmd + ["-i", film, "-map", f"0:{video['index']}", "-map",
-                           f"0:{audio['index']}", "-f", "null", "-"], check=True)
+    # Use one decode pass to check both streams and surface sustained audio gaps.
+    scan = subprocess.run(
+        cmd + ["-loglevel", "info", "-nostats", "-i", film, "-map", f"0:{video['index']}",
+               "-map", f"0:{audio['index']}", "-af",
+               "silencedetect=n=-50dB:d=1.5,ebur128=peak=true:framelog=verbose",
+               "-f", "null", "-"], stderr=subprocess.PIPE, text=True, errors="replace")
+    if scan.returncode:
+        p.error("Decode failed. " + scan.stderr[-1200:])
+    summary = scan.stderr.rsplit("Summary:", 1)[-1]
+    loudness = re.search(r"\bI:\s+([-\d.]+|-inf) LUFS", summary)
+    peak = re.search(r"Peak:\s+([-\d.]+|-inf) dBFS", summary)
+    if not loudness or not peak:
+        p.error("Could not measure audio. Check the FFmpeg ebur128 filter.")
+    if float(peak[1]) <= -50:
+        p.error("Audio track is silent or extremely quiet. Check narration and mix.")
+    print(f"Integrated loudness {loudness[1]} LUFS | true peak {peak[1]} dBFS")
+    for start in re.findall(r"silence_start:\s+([0-9.e+-]+)", scan.stderr):
+        print(f"Listen for a quiet interval at {start}s (at least 1.5s)")
+    a.out.mkdir(parents=True)
     # Four motion samples per row, eight rows per page. Pad the final partial page.
     count = math.ceil(duration / a.shot)
     sampling = (f"tpad=stop_mode=clone:stop_duration={a.shot},fps=4/{a.shot},"
@@ -49,7 +76,7 @@ def main():
     subprocess.run(cmd + ["-i", film, "-map", f"0:{video['index']}", "-vf", sampling,
                            str(a.out / "motion-%03d.jpg")], check=True)
     for label, fraction in (("early", .15), ("middle", .5), ("late", .95)):
-        start = duration - min(a.shot, duration) * (1 - fraction)
+        start = duration - closing * (1 - fraction)
         dest = a.out / f"closing-{label}.png"
         subprocess.run(cmd + ["-ss", str(start), "-i", film, "-map", f"0:{video['index']}",
                                "-frames:v", "1", "-update", "1", str(dest)], check=True)
