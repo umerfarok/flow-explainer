@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flow Explainer"
+  short_description: "Build and verify narrated product films in Google Flow"
+  default_prompt: "Use $flow-explainer to turn one verified product workflow into a narrated motion graphics film in Google Flow."

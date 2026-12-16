@@ -1,0 +1,62 @@
+{
+  "product": "Loopway",
+  "look": "Landscape. Midnight blue, warm cream and tangerine. Tactile tickets and bold editorial type. No people.",
+  "sound": "Bright conversational English narrator. Quiet 120 BPM plucked bass, dry clicks and soft paper sounds.",
+  "seconds": 8,
+  "cta": [
+    "Try loopway.example",
+    "Demo: hello@studio.example",
+    "A product of North Pier Studio",
+    "Company website: studio.example"
+  ],
+  "shots": [
+    {
+      "title": "Earlier train?",
+      "frame": "A cream ticket lies diagonally across a station clock. Show one orange train in the distance.",
+      "motion": "A train ticket slides toward a clock. The minute hand swings back with a tick.",
+      "say": "Your meeting ended early. Could you get home sooner without standing in line at the station?"
+    },
+    {
+      "title": "Loopway answers.",
+      "frame": "The rail line curls into a waveform below a lifted handset. Keep the product name on the left.",
+      "motion": "The rail line springs into a phone waveform. Two short rings.",
+      "say": "Call Loopway. Its voice agent can check your booking and help you find an earlier train."
+    },
+    {
+      "title": "Ticket 42",
+      "frame": "A magnifying lens rests above a single ticket marked 42. Place a shield beside it.",
+      "motion": "A magnifier passes over the ticket. A shield snaps into place.",
+      "say": "After verifying your details, the agent checks whether your ticket allows a change."
+    },
+    {
+      "title": "Two seats left.",
+      "frame": "Two empty seats in a miniature carriage. A small round dial sits to their left.",
+      "motion": "Two seats rise on the earlier train. The dial stops with a soft click.",
+      "say": "The connected reservation system shows two seats on the next train, at the same price."
+    },
+    {
+      "title": "Leave at four?",
+      "frame": "An ivory clock shows four. The original ticket waits beside an empty confirmation ring.",
+      "motion": "A dial turns to four. Hold the original ticket steady until the reply.",
+      "say": "Loopway reads back the departure time and price, then asks whether you want to switch."
+    },
+    {
+      "title": "Yes, please.",
+      "frame": "An orange audio pulse rests at the start of a line between the ticket and a small booking desk.",
+      "motion": "A sound pulse travels from the ticket to the booking desk. A bell rings.",
+      "say": "Once you say yes, Loopway sends the request and waits for the railway to confirm it."
+    },
+    {
+      "title": "Seat confirmed.",
+      "frame": "A stamped ticket protrudes from a cream envelope. A train waits on the lower edge.",
+      "motion": "A fresh ticket lands with a stamp. The carriage rolls out.",
+      "say": "The new ticket arrives in your inbox. Same seat class, same price, and an earlier ride home."
+    },
+    {
+      "title": "",
+      "frame": "Stationary text block on the left. A tiny orange train and track run along the bottom margin.",
+      "motion": "Lock the approved text. Only the train moves along the lower edge. Resolve the music.",
+      "say": "Make your next change with Loopway. Visit Loopway dot example to get started."
+    }
+  ]
+}
