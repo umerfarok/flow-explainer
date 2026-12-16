@@ -44,8 +44,13 @@ def main():
             raise ValueError("Product, direction, sound and closing lines must be nonempty strings")
         if args.share_copy:
             check_copy(card, args.share_copy)
-        total, rows = 0, []
+        total, fresh, rows = 0, 0, []
         for index, shot in enumerate(shots, 1):
+            reuse = shot.get("reuse", False)
+            handoff = shot.get("handoff", "")
+            if type(reuse) is not bool or not isinstance(handoff, str):
+                raise ValueError(f"Shot {index} needs a boolean reuse and text handoff")
+            fresh += int(not reuse)
             seconds = shot.get("seconds", data.get("seconds", 8))
             if type(seconds) is not int or seconds <= 0:
                 raise ValueError("Use positive whole seconds")
@@ -58,17 +63,21 @@ def main():
             if index == len(shots):
                 lines.extend(line.strip() for line in card if line.strip() != title)
             label = f"{index:02} | {total//60:02}:{total%60:02} | {seconds}s"
+            if reuse:
+                label += " | Reuse approved asset"
             if len(say.split()) > math.ceil(seconds * 2.65):
                 label += " | Check speech timing"
             still = "Exact visible lines:\n" + "\n".join(lines) if lines else "No text."
             voice = f'Speak once: "{say}"' if say else "Instrumental only."
             rows.extend([label, f"Frame: {data['look']} {frame} {still}",
                          f"Motion: {action} Preserve artwork and text. {data['sound']} {voice}", ""])
+            if handoff.strip():
+                rows.insert(-1, "Exit: " + handoff.strip())
             total += seconds
     except (ValueError, KeyError, TypeError, OSError, AttributeError) as error:
         p.error(f"Check the brief: {error}")
-    cost = len(shots) * args.rate
-    print(f"{data['product']} | {len(shots)} shots | {total}s | {cost} credits for video only")
+    cost = fresh * args.rate
+    print(f"{data['product']} | {len(shots)} shots | {total}s | {fresh} to generate | {cost} credits for video only")
     if args.seconds is not None and total != args.seconds:
         p.error(f"Shot list runs {total}s, expected {args.seconds}s. Adjust the shot lengths.")
     remaining = args.budget - cost - args.reserve

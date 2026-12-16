@@ -20,6 +20,8 @@ To change an existing film, supply the scene link or local video, the change you
 
 Start with a customer decision. Keep a single prop in view, time its movement to the spoken line, and let the result appear only after the product succeeds. Watch the edit muted, then listen through each cut. The [animation guide](references/direction.md) includes an eight-second timing example, prompt patterns and fixes for slow pacing, shifting logos and clipped speech.
 
+The [Flow controls guide](references/flow-controls.md) walks through the project library, keyframes, prompt replacement, clip insertion and scene download. The [creative direction guide](references/direction.md#choose-a-concept) covers concept selection, shot transitions and language versions.
+
 ## What runs where
 
 Codex follows [the skill](SKILL.md) using your authorized Google Flow session and available browser controls. Generation and editing require access to Flow. Check the quoted cost in your account. The optional Python utilities run locally without account access. They never submit a job or publish a video.
@@ -34,7 +36,7 @@ python scripts/plan.py references/example.json --rate 24 --budget 216 --reserve 
 
 The [fictional example](references/example.json) produces eight timed shots, frame direction, narration, and motion prompts. Copy it into your own project and change the brief. The planner uses the supplied per-video quote, one output per shot. Budget separately for any paid image generation, additional outputs or retries. The example numbers are illustrative.
 
-Set `seconds` on an individual shot to override the default length. With `--seconds`, an incorrect total stops the plan. The planner subtracts `--reserve` from the usable budget. Use one quote per run and account for different prices separately.
+Use `"reuse": true` on an approved shot to include its duration without paying to generate it again. A text `handoff` field records the exit motion for the next shot. Set `seconds` on an individual shot to override the default length. With `--seconds`, an incorrect total stops the plan. The planner subtracts `--reserve` from the usable budget. Use one quote per run and account for different prices separately.
 
 Add `--share-copy share.txt` to check a plain-text caption. Put each approved closing line from `cta` on its own line in the caption. The checker ignores outer whitespace, flags missing lines, and rejects additional email addresses when the approved block contains an email. It cannot read text inside a video.
 
@@ -47,6 +49,8 @@ python scripts/review.py film.mp4 --seconds 64 --shot 8 --closing 8 --out review
 ```
 
 The checker verifies streams and duration, decodes the file, and writes motion contact sheets plus three full-size frames from the closing interval. Set `--closing` to the actual end card duration. It reports integrated loudness, true peak, quiet intervals and a SHA-256 checksum. It rejects silent tracks or tracks peaking at or below −50 dBFS. Music alone can pass, so listen for narration and check the spelling, logos and picture manually.
+
+Add `--joins` for frame pairs across regular cuts or `--cuts 6,13.5,21` for selected timestamps. Read each sheet left to right, one boundary per row. Add `--max-silence 0.35` to fail on 350 ms or more below −50 dB, including the opening and closing. Choose the limit to allow intentional pauses.
 
 Run `python -B -m unittest discover -s tests -v` to exercise the utilities on the sample brief and temporary synthetic media. Media checks require FFmpeg and FFprobe. No Flow credits are used by the tests.
 

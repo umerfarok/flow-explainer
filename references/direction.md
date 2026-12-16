@@ -1,5 +1,30 @@
 # Motion direction patterns
 
+## Choose a concept
+
+Start with what the viewer needs to believe. Write one sentence about a buyer, a decision under pressure and the visible result that would persuade them. Try three different ways to reveal that result. Use the customer's own words for one, a physical deadline for another and a surprising consequence for the third. Vary the premise as well as the headline. Choose the one whose opening picture makes sense on mute and whose outcome the product can prove. Avoid invented savings or urgency.
+
+For a train booking tool, “Can I catch the four?” needs a ticket, a ticking clock and a decision. “Three systems, one ticket” asks the viewer to imagine the benefit. Lead with the question if the booking change is the verified strength. If the product only finds options, finish on a real choice of departures. A newly issued ticket would overpromise.
+
+Write one short direction note for the next editor, such as “The printed time stays at five until the reservation succeeds. That makes the approval step visible.” Save the winning premise, the visual rule and the evidence with the project. Keep private deliberations out of the brief.
+
+## Build a sequence around actions
+
+- Sketch the first frame, the decision and the final frame together. Repeat one recognizable visual detail in all three, with a meaningful difference after the action. A spring-loaded ticket punch suggests precise clicks and a paper itinerary suggests folds. Choose a material that tells the story.
+- Give connected shots a shared boundary. End A on an amber seat marker at the right edge. Use that exact frame to start B, then follow the marker into a seating chart. Continue speed and direction. Save a sharp cut or a moment of stillness for the reply. Compare the last few frames of A to the first few of B and watch the pair at normal speed. Two long holds around a matched frame can still look stalled.
+- Show what a tool does in language the buyer uses. “Did my payment arrive?” leads to one authorized lookup and an answer on the call. “Who follows up?” leads to an assigned task. Spotlight those tools on the spoken names. If more are supported, pull back to the wider set and say so once. A board of logos alone cannot explain the transaction.
+- If two functions share an icon, distinguish them with behavior. Use alternating waveforms for a live conversation and a single prompt, keypad tone and recorded response for a scripted call. Give each a purpose in the final line. Distinguish a requested callback, an inbound agent and an outbound event. Show only verified consent, costs and provider behavior. Avoid implying an automatic transfer between modes.
+- Test the cut with a simple question. Can someone describe what the product did, who approved it and what changed? If they recall only the last feature, give the close a line that reconnects it to the main promise.
+
+## Localize a finished film
+
+Use the surface and audio tools the user authorized. When every step must stay in Flow, use its available audio or generation controls. If a requested operation is unavailable there, explain the constraint before switching workflows. For a separately authorized dub, preserve the approved picture, keep the master intact and replace the full original dialogue track. Mixed speech and music cannot be reused underneath another language without checking for bleed.
+
+1. Mark the actual time of each action and sound. Allow words to cross a visual cut when it helps the sentence. Measure each recorded turn. Prioritize natural delivery and shorten redundant words before adjusting tempo. Avoid identical pauses at every boundary.
+2. Audition product names, URLs, borrowed words and digits on a phone speaker. Keep display spelling separate from phonetic speech input. For right-to-left captions, check mixed Latin names and the placement of punctuation in a real player. Keep the contact panel clear.
+3. Run a continuous musical phrase under the sequence. Use the same tempo and tonal center, with less instrumentation under instructions. Put the response tone after the spoken choice. Silence detection can find a missing bed, but a loud bed can conceal a missing voice.
+4. Review with captions off to judge dialogue and again with sound off to judge meaning. For each replacement, listen from the previous sentence through the next. Compare the rendered picture track against the approved master when preserving frames. State which language was changed for speech, titles and subtitles.
+
 ## Make the first two seconds count
 
 Lead with a problem someone could repeat in one breath. “The meeting ended early. Can I catch the four?” works because the clock and ticket explain the stakes. Start a physical action on frame one. Bring in the product name while it does its first useful job.

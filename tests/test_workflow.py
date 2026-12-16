@@ -66,6 +66,31 @@ class WorkflowTests(unittest.TestCase):
                         source, "-t", "3", "-c:v", "mpeg4", "-c:a", "aac", film], check=True)
         return film
 
+    def test_reuse_and_transition(self):
+        self.brief["shots"][0].update(reuse=True, handoff="Hold the original ticket")
+        plan = self.plan("--seconds", "64", "--reserve", "24")
+        self.assertIn("7 to generate | 168 credits", plan)
+        self.assertIn("Exit: Hold the original ticket", plan)
+        self.brief["shots"][0]["reuse"] = "false"
+        self.assertIn("boolean reuse", self.plan(ok=False))
+
+    def test_precise_joins_and_quiet_middle(self):
+        film = self.make_media("sine=frequency=660:sample_rate=48000,"
+                               "volume=enable='between(t,1,1.6)':volume=0")
+        args = [film, "--seconds", "3", "--out", "qa"]
+        self.assertIn("quiet interval", self.cli("review.py", *args,
+                      "--max-silence", "0.35", ok=False))
+        self.assertIn("increasing", self.cli("review.py", *args, "--cuts", "2,1", ok=False))
+        result = self.cli("review.py", *args, "--cuts", "0.7,2.12", "--max-silence", "1")
+        self.assertIn("row 2 | 2.12s", result)
+        self.assertTrue((self.tmp / "qa/joins-001.jpg").is_file())
+
+    def test_regular_join_pages(self):
+        film = self.make_media("sine=frequency=330:sample_rate=48000")
+        args = [film, "--seconds", "3", "--shot", "0.4", "--joins", "--out", "qa"]
+        self.assertIn("joins-002 row 1", self.cli("review.py", *args))
+        self.assertEqual(len(list((self.tmp / "qa").glob("joins-*.jpg"))), 2)
+
     def test_silent_audio_fails(self):
         film = self.make_media("anullsrc=r=48000:cl=stereo")
         self.assertIn("silent or extremely quiet",
